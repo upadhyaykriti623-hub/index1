@@ -1,0 +1,635 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShramSetu | ShramSetu</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Added Google Font for cursive logo -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Cursive', 'Poppins', sans-serif;
+      min-height: 100vh;
+      background-color: #FFF8E7;
+      color: #4B3621;
+    }
+
+    /* ---------- SPLASH / LOADER ---------- */
+    .splash {
+      position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+      background: #FFF8E7; z-index:9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .splash.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+    .splash .title {
+      font-family: 'Great Vibes', cursive;
+      font-size:96px; color:#6B4226; transform-origin:center;
+      animation: splashIn 1.2s ease forwards, splashOut 0.6s ease 1.8s forwards;
+    }
+    @keyframes splashIn {
+      0% { opacity:0; transform: scale(0.6) translateY(10px); }
+      70% { opacity:1; transform: scale(1.05) translateY(-6px); }
+      100% { opacity:1; transform: scale(1) translateY(0); }
+    }
+    @keyframes splashOut {
+      0% { opacity:1; transform: scale(1); }
+      100% { opacity:0; transform: scale(0.9) translateY(-20px); }
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1596464716121-06a2c2362b49?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    }
+
+    .hero::before {
+      content:'';
+      position:absolute; top:0; left:0; width:100%; height:100%;
+      background: rgba(255,248,231,0.85);
+      backdrop-filter: blur(5px);
+      z-index:1;
+    }
+
+    .hero-content {
+      position:relative; z-index:2;
+      padding: 20px;
+    }
+
+    /* ---------- LANGUAGE SELECT ---------- */
+    .lang-selector {
+      position: absolute; right: 18px; top: 18px; z-index: 5;
+      background: rgba(255,243,217,0.95); border-radius:12px; padding:8px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      font-size:14px;
+    }
+    .lang-selector select {
+      background: transparent; border: none; font-weight:600; color:#6B4226; outline:none;
+      padding:6px 10px; cursor:pointer;
+    }
+
+    /* ---------- LOGO ---------- */
+    .logo-container {
+      width: 150px; height: 150px; position:relative;
+      font-family: 'Great Vibes', cursive; /* cursive logo font */
+      font-size: 80px; font-weight:bold;
+      color:#6B4226;
+      display:flex; justify-content:center; align-items:center;
+      transform: rotate(-20deg);
+      margin:0 auto 10px auto;
+    }
+
+    .logo-container span {
+      position:absolute;
+      font-size:80px;
+      font-weight:bold;
+      color:#6B4226;
+    }
+
+    /* updated letters H and B */
+    .logo-container .k { content:'H'; top:0; left:10px; }
+    .logo-container .s { content:'B'; bottom:0; right:10px; }
+
+    /* subtle icons */
+    .logo-container::before { content:"🛠️"; position:absolute; top:-20px; left:-15px; font-size:28px; }
+    .logo-container::after { content:"📱"; position:absolute; bottom:-20px; right:-15px; font-size:28px; }
+
+    .logo-text { font-size:60px; font-weight:800; color:#6B4226; margin-top:20px; }
+    .logo-subtext { font-size:28px; font-weight:500; color:#4B3621; margin-bottom:20px; }
+
+    .tagline { font-size:22px; font-weight:500; color:#6B4226; margin-bottom:10px; }
+    .tagline-hindi { font-size:20px; font-weight:400; color:#4B3621; margin-bottom:30px; }
+
+    /* ---------- CTA BUTTONS ---------- */
+    .cta-buttons { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-bottom:50px; }
+    .cta-buttons a {
+      text-decoration:none; padding:15px 30px; background:#FF7F11; color:#fff; border-radius:30px;
+      font-weight:bold; transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .cta-buttons a:hover { background:#6B4226; transform:scale(1.1); }
+
+    /* ---------- FEATURES ---------- */
+    .features { display:flex; justify-content:center; gap:50px; flex-wrap:wrap; padding:50px 20px; background-color:#FFF8E7; }
+    .card {
+      background:#FFF1D6; border-radius:20px; padding:30px; width:320px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    }
+    .card:hover { transform:translateY(-7px); box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+    .card h2 { font-size:26px; color:#8B5E3C; margin-bottom:5px; }
+    .card h3 { font-size:20px; color:#4B3621; margin-bottom:15px; }
+    .card p { font-size:16px; line-height:1.6; color:#4B3621; }
+
+    /* ---------- FOOTER ---------- */
+    footer { text-align:center; padding:20px; font-size:14px; color:#4B3621; background:#FFF3D8; }
+    .contact { font-size:16px; margin-top:5px; }
+
+    /* small screens */
+    @media (max-width:700px) {
+      .logo-text { font-size:44px; }
+      .logo-subtext { font-size:22px; }
+      .logo-container { width:120px; height:120px; font-size:60px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SPLASH -->
+  <div class="splash" id="splash">
+    <div class="title">ShramSetu</div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <!-- Language selector -->
+    <div class="lang-selector" aria-hidden="false">
+      <label for="lang">भाषा / Language: </label>
+      <select id="lang" title="Choose language">
+        <option value="en" selected>English</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="as">অসমীয়া (Assamese)</option>
+        <option value="bn">বাংলা (Bengali)</option>
+        <option value="brx">बोड़ो (Bodo)</option>
+        <option value="doi">डोगरी (Dogri)</option>
+        <option value="gu">ગુજરાતી (Gujarati)</option>
+        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+        <option value="ks">कश्मीरी (Kashmiri)</option>
+        <option value="kok">कोंकणी (Konkani)</option>
+        <option value="mai">मैथिली (Maithili)</option>
+        <option value="ml">മലയാളം (Malayalam)</option>
+        <option value="mni">মৈতৈ (Manipuri)</option>
+        <option value="mr">मराठी (Marathi)</option>
+        <option value="ne">नेपाली (Nepali)</option>
+        <option value="or">ଓଡ଼ିଆ (Odia)</option>
+        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+        <option value="sa">संस्कृत (Sanskrit)</option>
+        <option value="sat">ᱥᱟᱱᱛᱟᱲ (Santali)</option>
+        <option value="sd">سنڌي (Sindhi)</option>
+        <option value="ta">தமிழ் (Tamil)</option>
+        <option value="te">తెలుగు (Telugu)</option>
+        <option value="ur">اردو (Urdu)</option>
+      </select>
+    </div>
+
+    <div class="hero-content">
+      <div class="logo-container" aria-hidden="true">
+        <span class="k">S</span>
+        <span class="s">S</span>
+      </div>
+      <h1 class="logo-text" id="logoText">ShramSetu</h1>
+      <h2 class="logo-subtext" id="logoSub">श्रमसेतु</h2>
+      <p class="tagline" id="tagline">Connecting Skills, Creating Opportunities</p>
+      <p class="tagline-hindi" id="taglineHindi">कौशल जोड़ें, अवसर बढ़ाएं</p>
+      <div class="cta-buttons">
+        <a id="cta1" href="labour_registration.html">Get Hired / काम पाएं</a>
+        <a id="cta2" href="hirer_registration.html">Hire Now / हायर करें</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" aria-labelledby="features-heading">
+    <div class="card">
+      <h2 id="card1Title">For Labourers</h2>
+      <h3 id="card1Sub">मज़दूरों के लिए</h3>
+      <p id="card1TextEn">Register on the app to set daily availability, expected wage, and work area. Receive job offers directly on your phone.</p>
+      <p id="card1TextLocal">एप पर रजिस्टर करें, अपनी उपलब्धता, मजदूरी और कार्य क्षेत्र सेट करें। सीधे फोन पर नौकरी के ऑफर प्राप्त करें।</p>
+    </div>
+    <div class="card">
+      <h2 id="card2Title">For Hirers</h2>
+      <h3 id="card2Sub">काम देने वालों के लिए</h3>
+      <p id="card2TextEn">Find skilled workers nearby, view their profile, and hire based on availability and skill type.</p>
+      <p id="card2TextLocal">अपने क्षेत्र के कुशल मजदूर खोजें, उनका प्रोफ़ाइल देखें और उपलब्धता व कौशल के आधार पर हायर करें।</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p id="footerText">© 2025 ShramSetu | Designed for Anveshan Research Competition</p>
+    <p class="contact" id="footerContact">Contact us: <b>shramsetu.in@gmail.com</b></p>
+  </footer>
+
+<script>
+/*
+  Language switch implementation:
+  - Contains translations for key UI strings for the 22 Eighth-Schedule languages.
+  - When user selects a language, changeText(lang) updates visible text nodes.
+  - If you want different phrases for any language, edit the translations object.
+*/
+
+/* TRANSLATIONS: concise UI phrases for main texts */
+const translations = {
+  en: {
+    tagline: "Connecting Skills, Creating Opportunities",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "Get Hired / काम पाएं",
+    cta2: "Hire Now / हायर करें",
+    card1Title: "For Labourers",
+    card1Sub: "मज़दूरों के लिए",
+    card1TextEn: "Register on the app to set daily availability, expected wage, and work area. Receive job offers directly on your phone.",
+    card1TextLocal: "एप पर रजिस्टर करें, अपनी उपलब्धता, मजदूरी और कार्य क्षेत्र सेट करें। सीधे फोन पर नौकरी के ऑफर प्राप्त करें।",
+    card2Title: "For Hirers",
+    card2Sub: "काम देने वालों के लिए",
+    card2TextEn: "Find skilled workers nearby, view their profile, and hire based on availability and skill type.",
+    card2TextLocal: "अपने क्षेत्र के कुशल मजदूर खोजें, उनका प्रोफ़ाइल देखें और उपलब्धता व कौशल के आधार पर हायर करें।",
+    footerText: "© 2025 ShramSetu | Designed for Anveshan Research Competition",
+  },
+  hi: {
+    tagline: "कौशल जोड़ें, अवसर बनाएं",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "नौकरी पाएं / Get Hired",
+    cta2: "हायर करें / Hire Now",
+    card1Title: "मज़दूरों के लिए",
+    card1Sub: "कम करने वालों के लिए",
+    card1TextEn: "एप में रजिस्टर करें, अपनी दैनिक उपलब्धता, अपेक्षित वेतन और कार्य क्षेत्र सेट करें।",
+    card1TextLocal: "संदेश सीधे आपके फोन पर नौकरी के ऑफर प्राप्त करें।",
+    card2Title: "काम देने वालों के लिए",
+    card2Sub: "हायर करने वालों के लिए",
+    card2TextEn: "नज़दीकी कुशल मजदूर खोजें, उनका प्रोफ़ाइल देखें और उपलब्धता व कौशल के अनुसार हायर करें।",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan अनुसंधान प्रतियोगिता के लिए डिज़ाइन",
+  },
+  as: { /* Assamese */
+    tagline: "দক্ষতা সংযোগ কৰক, সুযোগ সৃষ্টি কৰক",
+    taglineHindi: "কৌশল সংযোগ করুন, সুযোগ তৈরি করুন",
+    cta1: "চাকৰি পাব / Get Hired",
+    cta2: "হায়াৰ কৰক / Hire Now",
+    card1Title: "শ্ৰমিকৰ বাবে",
+    card1Sub: "মজদুৰৰ বাবে",
+    card1TextEn: "এপত পঞ্জীয়ন কৰক, দৈনিক উপলব্ধতা, আশা কৰা মজুৰি আৰু কামৰ এলাকা নিৰ্ধাৰণ কৰক।",
+    card1TextLocal: "আপোনাৰ ফোনত সোজাকৈ কৰ্মৰ অফাৰ লাভ কৰক।",
+    card2Title: "নিযুক্তিকৰ্তাৰ বাবে",
+    card2Sub: "কাজ দিয়া লোকৰ বাবে",
+    card2TextEn: "ওচৰৰ দক্ষ কৰ্মী বিচাৰক, তেওঁলোকৰ প্ৰফাইল চাওক আৰু উপলব্ধতা আৰু দক্ষতাৰ আধাৰত নিযুক্ত কৰক।",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan অনুসন্ধান প্ৰতিযোগিতাৰ বাবে ডিজাইন",
+  },
+  bn: { /* Bengali */
+    tagline: "দক্ষতা সংযোগ, সুযোগ সৃষ্টি",
+    taglineHindi: "দক্ষতা সংযোগ করুন, সুযোগ তৈরি করুন",
+    cta1: "চাকরি পান / Get Hired",
+    cta2: "হায়ার করুন / Hire Now",
+    card1Title: "শ্রমিকদের জন্য",
+    card1Sub: "কর্মীদের জন্য",
+    card1TextEn: "অ্যাপে নিবন্ধন করুন, দৈনিক উপলব্ধতা, প্রত্যাশিত মজুরি ও কাজের এলাকা সেট করুন।",
+    card1TextLocal: "আপনার ফোনে সরাসরি কাজের অফার পান।",
+    card2Title: "নিয়োগকারীদের জন্য",
+    card2Sub: "কাজ দেওয়ার জন্য",
+    card2TextEn: "কাছের দক্ষ কর্মী খুঁজুন, তাদের প্রোফাইল দেখুন এবং উপলব্ধতা ও দক্ষতার ভিত্তিতে নিযুক্ত করুন।",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan রিসার্চ প্রতিযোগিতার জন্য ডিজাইন",
+  },
+  brx: { /* Bodo (simple) */
+    tagline: "Skill dangor, sônggwthwng nwng",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "Job laikhw / Get Hired",
+    cta2: "Hire gor / Hire Now",
+    card1Title: "Labour-hw rwi",
+    card1Sub: "मजदूर परिवार",
+    card1TextEn: "App-õ register giswi, daily availability, wage ar area set gwi.",
+    card1TextLocal: "Phone-n job offer phwng.",
+    card2Title: "Hirer-hw rwi",
+    card2Sub: "काम देनाइ",
+    card2TextEn: "Nearby skilled worker phai, profile dekhi, hire gwi.",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshanिद्ध अनुसन्धान प्रतियोगितार लागि",
+  },
+  doi: { /* Dogri (simple) */
+    tagline: "कौशल जोड़ो, मौके बढ़ाओ",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "नोकरी पाओ / Get Hired",
+    cta2: "नियुक्त करो / Hire Now",
+    card1Title: "मजदूरां वास्ते",
+    card1Sub: "काम करन वाले",
+    card1TextEn: "ऐप 'ते रजिस्टर करो, रोज़ाना उपलब्धता, वेतन अते क्षेत्र सेट करो।",
+    card1TextLocal: "फोन 'ते सीधे नौकरी दे ऑफर मिलगे।",
+    card2Title: "हायर करन वाले",
+    card2Sub: "काम दिन वाले",
+    card2TextEn: "नज़दीकी कुशल मज़दूर खोजो अते उन्हांनु हायर करो।",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan अनुसंधान प्रतियोगिता खातिर डिज़ाइन",
+  },
+  gu: { /* Gujarati */
+    tagline: "કૌશલ્ય જોડો, અવસર સર્જો",
+    taglineHindi: "કૌશલ્ય જોડો, અવસર બનાવો",
+    cta1: "નોકરી મેળવો / Get Hired",
+    cta2: "હાયર કરો / Hire Now",
+    card1Title: "મજૂરો માટે",
+    card1Sub: "મહેનતકશો માટે",
+    card1TextEn: "એપ પર નોંધણી કરો, દૈનિક ઉપલબ્ધતા, અપેક્ષિત વેતન અને કાર્ય વિસ્તાર સેટ કરો.",
+    card1TextLocal: "તમારા ફોન પર સીધા નોકરીના ઓફર્સ મેળવો.",
+    card2Title: "હાયરર્સ માટે",
+    card2Sub: "નિયોજકો માટે",
+    card2TextEn: "વજબેનાં કુશળ કામદારો શોધો, તેમનું પ્રોફાઇલ જુઓ અને ઉપલબ્ધતા આધારિત હાયર કરો.",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan રિસર્ચ સ્પર્ધા માટે ડિઝાઇન",
+  },
+  kn: { /* Kannada */
+    tagline: "ಶೈಲಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ, ಅವಕಾಶಗಳನ್ನು सिर्जಿಸಿ",
+    taglineHindi: "ಕೌಶಲ್ಯವನ್ನು ಜೋಡಿಸಿ, ಅವಕಾಶಗಳನ್ನು ಸೃಷ್ಟಿಸಿ",
+    cta1: "ಕೆಲಸ ಪಡೆಯಿರಿ / Get Hired",
+    cta2: "ಹೈರ್ ಮಾಡಿ / Hire Now",
+    card1Title: " Shramik-ರಿಗೆ", /* simplified */
+    card1Sub: "ಕಾಮಗಾರರಿಗೆ",
+    card1TextEn: "ಅಪ್‌ನಲ್ಲಿ ನೋಂದಾಯಿಸಿ, ದೈನಂದಿನ ಲಭ್ಯತೆ, ನಿರೀಕ್ಷಿತ ವೇತನ ಮತ್ತು ಕೆಲಸದ ಪ್ರದೇಶವನ್ನು ಸೆಟ್ ಮಾಡಿ.",
+    card1TextLocal: "ನೇರವಾಗಿ ನಿಮ್ಮ ಫೋನ್ಗೆ ಉದ್ಯೋಗದ ಆಫರ್ ಗಳನ್ನು ಪಡೆಯಿರಿ.",
+    card2Title: "ನಿಯೋಗದಾರರಿಗೆ",
+    card2Sub: "ಉದ್ಯೋಗ ನೀಡುವವರಿಗೆ",
+    card2TextEn: "ಹತ್ತಿರದ ಕೌಶಲ್ಯವಂತರನ್ನು ಹುಡುಕಿ, ಅವರ ಪ್ರೊಫೈಲ್ ನೋಡಿ ಮತ್ತು ಲಭ್ಯತೆ ಆಧಾರಿತವಾಗಿ ನೇಮಕ ಮಾಡಿ.",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan ಸಂಶೋಧನಾ ಸ್ಪರ್ಧೆಗಾಗಿ ವಿನ್ಯಾಸ",
+  },
+  ks: { /* Kashmiri (simple) */
+    tagline: "مہارت جوڑو، مواقع پیدا کرو",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "نوکری پاؤ / Get Hired",
+    cta2: "بھرتی کرو / Hire Now",
+    card1Title: "مزدورہ ژٔا",
+    card1Sub: "مزدورہ بٔرائے",
+    card1TextEn: "ایپ پر ریجسٹر کرو، روزانہ دستیابی، توقع شدہ اجرت اور کام کا علاقہ سیٹ کرو۔",
+    card1TextLocal: "فون پر سیدھے جاب آفر وصول کرو۔",
+    card2Title: "بھرتی کارندہ بٔرائے",
+    card2Sub: "کام دینے والے",
+    card2TextEn: "قریب کے ماہر مزدور تلاش کرو، ان کی پروفائل دیکھو اور دستیابی کے حساب سے بھرتی کرو۔",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan تحقیق مقابلے کے لیے ڈیزائن",
+  },
+  kok: { /* Konkani (simple) */
+    tagline: "Kaushal jod, mouke sruzh korun",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "Nokri vochun / Get Hired",
+    cta2: "Hire korun / Hire Now",
+    card1Title: "Karmikorank",
+    card1Sub: "Majurank",
+    card1TextEn: "Appar register korun, rozi availability, wage ani kamche area set korun.",
+    card1TextLocal: "Tumche phoneak job offers fame.",
+    card2Title: "Hire korunank",
+    card2Sub: "Kam divpak",
+    card2TextEn: "Nikat diye skilled workers vochun, profile pahata ani availability-anvayi hire korun.",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan Research Competition ghetnar",
+  },
+  mai: { /* Maithili */
+    tagline: "कौशल जोड़ू, अवसर बनाउ",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "नोकरी पाउ / Get Hired",
+    cta2: "हायर करू / Hire Now",
+    card1Title: "मजदूर सभ लेल",
+    card1Sub: "काम करै वाला सभ लेल",
+    card1TextEn: "ऐप पर रजिस्टर करू, दैनिक उपलब्धता, अपेक्षित वेतन आ कार्य क्षेत्र सेट करू।",
+    card1TextLocal: "सीधे अपने फोन पर नौकरी के ऑफर पाबय।",
+    card2Title: "नियोक्ता सभ लेल",
+    card2Sub: "काम देनिहार",
+    card2TextEn: "नज़दीकी कुशल मजदूर खोजू, हुनक प्रोफाइल देखू आ उपलब्धता अनुसार हायर करू।",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan रिसर्च प्रतियोगिता लेल डिजाइन",
+  },
+  ml: { /* Malayalam */
+    tagline: "ദক্ষതികള്‍ ബന്ധിപ്പിക്കുക, അവസരങ്ങള്‍ സൃഷ്ടിക്കുക",
+    taglineHindi: "കൗശല്യം കൂട്ടുക, അവസരങ്ങള്‍ സൃഷ്ടിക്കുക",
+    cta1: "ജോലി നേടൂ / Get Hired",
+    cta2: "ഇപ്പോൾ നിയമിക്കുക / Hire Now",
+    card1Title: "തൊഴിലാളികൾക്കായി",
+    card1Sub: "മഹനുടമകൾക്കായി",
+    card1TextEn: "ആപ്പില്‍ രജിസ്റ്റർ ചെയ്യുക, ദിവസേന ലഭ്യത, പ്രതീക്ഷിക്കുന്ന ശമ്പളം, ജോലിഭൂമിയുമെല്ലാം സജ്ജമാക്കുക.",
+    card1TextLocal: "നോക്കറി ഓഫറുകൾ നേരിട്ട് നിങ്ങളുടെ ഫോനിലേക് ലഭിക്കും.",
+    card2Title: "നിയമകരെക്കായി",
+    card2Sub: "ജോലി നല്‍കുന്നവര്‍ക്കായി",
+    card2TextEn: "സമീപത്തിലുള്ള കഴിവുള്ളവരെ കണ്ടെത്തൂ, പ്രൊഫൈൽ നോക്കൂ, ലഭ്യത അനുസരിച്ച് നിയമിക്കൂ.",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan റിസർച് മത്സ്യത്തിന് രൂപകല്‍പ്പന",
+  },
+  mni: { /* Manipuri (Meitei) simple */
+    tagline: "Skill gi yengbada, nungsiba saina phangba",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "Job piba / Get Hired",
+    cta2: "Hire toubad / Hire Now",
+    card1Title: "Labour-gi matung",
+    card1Sub: "Kam touriba asi",
+    card1TextEn: "App-da register touriba, daily availability amasung wage adu set tou.",
+    card1TextLocal: "Phone-da direct job offer phaoba.",
+    card2Title: "Hirer-gi matung",
+    card2Sub: "Kam phangba asi",
+    card2TextEn: "Nearby skilled workers phangba, profile puro, availability aduda hire tou.",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan Research Competition-gi hakchang",
+  },
+  mr: { /* Marathi */
+    tagline: "कौशल्य जुळवा, संधी निर्माण करा",
+    taglineHindi: "कौशल्य जोडा, संधी वाढवा",
+    cta1: "नोकरी मिळवा / Get Hired",
+    cta2: "आता भाड्याने घ्या / Hire Now",
+    card1Title: "कामगारांसाठी",
+    card1Sub: "मजूरांसाठी",
+    card1TextEn: "अॅपमध्ये नोंदणी करा, दैनंदिन उपलब्धता, अपेक्षित वेतन व कामाचा परिसर सेट करा.",
+    card1TextLocal: "आपल्या फोनवर थेट नोकरी ऑफरस मिळवा.",
+    card2Title: "नियोक्त्यांसाठी",
+    card2Sub: "नोकरी देणाऱ्यांसाठी",
+    card2TextEn: "जवळील कुशल कामगार शोधा, त्यांचे प्रोफाइल पहा व उपलब्धतेनुसार निवडा.",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan रिसर्च स्पर्धेसाठी डिझाइन",
+  },
+  ne: { /* Nepali */
+    tagline: "सीप जोड्नुहोस्, अवसर सिर्जना गर्नुहोस्",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "रोजगारी पाउनुहोस् / Get Hired",
+    cta2: "अहिले भाडामा लिनुहोस् / Hire Now",
+    card1Title: "मजदुरहरूका लागि",
+    card1Sub: "कामदारहरूका लागि",
+    card1TextEn: "ऐपमा दर्ता गर्नुहोस्, दैनिक उपलब्धता, अपेक्षित तलब र कार्य क्षेत्र सेट गर्नुहोस्।",
+    card1TextLocal: "सिधै तपाईंको फोनमा जागिर प्रस्तावहरू प्राप्त गर्नुहोस्।",
+    card2Title: "नियोक्ताहरूका लागि",
+    card2Sub: "काम दिनेहरूको लागि",
+    card2TextEn: "नजिकका दक्ष कामदारहरू फेला पार्नुहोस्, प्रोफाइल हेर्नुहोस् र उपलब्धता अनुसार भर्ती गर्नुहोस्।",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan अनुसन्धान प्रतियोगिताका लागि डिजाइन",
+  },
+  or: { /* Odia */
+    tagline: "ଦକ୍ଷତା ଯୋଗାଉ, ସୁଯୋଗ ସୃଷ୍ଟି କର",
+    taglineHindi: "କୌଶଳ ଯୋଗ କରନ୍ତୁ, ସୁଯୋଗ ତିଆରି କରନ୍ତୁ",
+    cta1: "କାମ ପାଓ / Get Hired",
+    cta2: "ଏବେ ହାୟର୍ କରନ୍ତୁ / Hire Now",
+    card1Title: "ଶ୍ରମିକଙ୍କ ପାଇଁ",
+    card1Sub: "ମଜୁରଙ୍କ ପାଇଁ",
+    card1TextEn: "ଅ্যାପରେ ରେଜିଷ୍ଟର୍ କରନ୍ତୁ, ପ୍ରତिदିନ ଉପଲବ୍ଧତା, ଆଶାକୃତ ବେତନ ଓ କାମ ଅଞ୍ଚଳ ସେଟ୍ କରନ୍ତୁ।",
+    card1TextLocal: "ସିଧାସଳଖ ଆପଣଙ୍କର ଫୋନ୍‌କୁ କାମର ପ୍ରସ୍ତାବ ପାଆନ୍ତୁ।",
+    card2Title: "ନିଯୁକ୍ତିକର୍ତ୍ତାଙ୍କ ପାଇଁ",
+    card2Sub: "କାମ ଦେବା ପାଇଁ",
+    card2TextEn: "ନିକଟବର୍ତୀ କୌଶଳୀ ଶ୍ରମିକଙ୍କୁ ଖୋଜନ୍ତୁ, ପ୍ରୋଫାଇଲ୍ ଦେଖନ୍ତୁ ଓ ଉପଲବ୍ଧତା ଅନୁସାରେ ନିଯୁକ୍ତ କରନ୍ତୁ।",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan ଗବେଷଣା ପ୍ରତିଯୋଗିତା ପାଇଁ ଡିଜାଇନ୍",
+  },
+  pa: { /* Punjabi (Gurmukhi display) */
+    tagline: "ਸਕਿਲ ਜੋੜੋ, ਮੌਕੇ ਬਣਾਓ",
+    taglineHindi: "ਕੌਸ਼ਲ ਜੋੜੋ, ਮੌਕੇ ਬਣਾਓ",
+    cta1: "ਨੌਕਰੀ ਪਾਓ / Get Hired",
+    cta2: "ਹੁਣ ਭਰਤੀ ਕਰੋ / Hire Now",
+    card1Title: "ਮਜਦੂਰਾਂ ਲਈ",
+    card1Sub: "ਕਾਮ ਕਰਨ ਵਾਲਿਆਂ ਲਈ",
+    card1TextEn: "ਐਪ 'ਤੇ ਰਜਿਸਟਰ ਕਰੋ, ਰੋਜ਼ਾਨਾ ਉਪਲਬਧਤਾ, ਉਮੀਦਤ ਤਨਖਾਹ ਅਤੇ ਕੰਮ ਖੇਤਰ ਸੈੱਟ ਕਰੋ।",
+    card1TextLocal: "ਸਿੱਧੇ ਤੁਹਾਡੇ ਫੋਨ 'ਤੇ ਨੌਕਰੀ ਦੇ ਆਫਰ ਪ੍ਰਾਪਤ ਕਰੋ।",
+    card2Title: "ਨਿਯੋਚਕਾਂ ਲਈ",
+    card2Sub: "ਨੌਕਰੀ ਦੇਣ ਵਾਲਿਆਂ ਲਈ",
+    card2TextEn: "ਨੇੜੇ ਦੇ ਕੁਸ਼ਲ ਕਾਰਮਿਕਾਂ ਨੂੰ ਲੱਭੋ, ਉਨ੍ਹਾਂ ਦੀ ਪ੍ਰੋਫਾਈਲ ਵੇਖੋ ਅਤੇ ਉਪਲਬਧਤਾ ਦੇ ਅਧਾਰ 'ਤੇ ਨਿਯੁਕਤ ਕਰੋ।",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan ਰਿਸਰਚ ਮੁਕਾਬਲੇ ਲਈ ਡਿਜ਼ਾਈਨ",
+  },
+  sa: { /* Sanskrit (concise) */
+    tagline: "कौशलान् संयोजय, अवसराणि सृज",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "रोजगारं लभते / Get Hired",
+    cta2: "अधिष्ठापयतु / Hire Now",
+    card1Title: "श्रमके लिये",
+    card1Sub: "श्रमिकों के लिये",
+    card1TextEn: "अनुप्रयोगे पञ्जीकुर्यात्, दैनिकम् उपलब्धता, अपेक्षितं वेतनञ्च कर्म क्षेत्रं च स्थापयेत्।",
+    card1TextLocal: "प्रत्यक्षं भूमे फोनं प्रति नोकरीप्रस्तावाः प्राप्नोति।",
+    card2Title: "नियोजकानाम्",
+    card2Sub: "कर्म दातृभ्यः",
+    card2TextEn: "समीपे कुशलान् कर्मकरान् अन्वेष्टुं शक्यते, प्रोफाइलम् अवलोक्य, उपलब्ध्यां प्रति नियोजयेत्।",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan अनुसन्धान स्पर्धायै निर्मितम्",
+  },
+  sat: { /* Santali (Ol Chiki not used) simple */
+    tagline: "Skill lagae, chance horkom",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "Job laben / Get Hired",
+    cta2: "Hire karen / Hire Now",
+    card1Title: "Kudam'ing re",
+    card1Sub: "Majur re",
+    card1TextEn: "App re register karen, daily availability, wage ar area set karen.",
+    card1TextLocal: "Phone re direct job offer paen.",
+    card2Title: "Hirer re",
+    card2Sub: "Kaam den re",
+    card2TextEn: "Nearby skilled worker khojen, profile dekhen, availability te hire karen.",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan research competition la design",
+  },
+  sd: { /* Sindhi (Arabic script not ideal here) */
+    tagline: "مهارت ڳنڍيو، موقعا پيدا ڪريو",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "نوڪري حاصل ڪريو / Get Hired",
+    cta2: "هاير ڪريو / Hire Now",
+    card1Title: "مزدورن لاءِ",
+    card1Sub: "مزدورن لأ",
+    card1TextEn: "ايپ ۾ رجسٽر ٿيو، روزانو دستيابي، اميدوار معاوضو ۽ ڪم جو ايراضي سيٽ ڪريو.",
+    card1TextLocal: "پنهنجي فون تي سڌو نوڪريءَ جا آڇون حاصل ڪريو.",
+    card2Title: "ملازمت ڏيندڙن لاءِ",
+    card2Sub: "ڪم ڏيندڙن لاءِ",
+    card2TextEn: "ويجھو ماهر مزدور ڳوليو، انهن جو پروفائل ڏسو ۽ دستيابي جي بنياد تي ڀرتي ڪريو.",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan ريسرچ مقابلي لاءِ ڊيزائن",
+  },
+  ta: { /* Tamil */
+    tagline: "திறன்களை இணை, வாய்ப்புகளை உருவாக்கு",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "வேலை பெறுங்கள் / Get Hired",
+    cta2: "இப்போது வேலைக்குக் கொண்டு வாருங்கள் / Hire Now",
+    card1Title: "தொழிலாளர்களுக்கானவ",
+    card1Sub: "பணியாளர்களுக்காக",
+    card1TextEn: "அப்-இல் பதிவு செய்யவும், திங்கள் கிடைக்கும் நேரம், எதிர்பார்க்கப்படும் சம்பளம் மற்றும் வேலைப் பகுதியை அமைக்கவும்.",
+    card1TextLocal: "உங்கள் கைபேசியில் நேரடியாக வேலைசம்பவங்கள் பெறுங்கள்.",
+    card2Title: "வேலைவாழகர்களுக்காக",
+    card2Sub: "வேலை வழங்குவோர்",
+    card2TextEn: "பிற்பகுதியில் உள்ள திறமைமிக்க தொழிலாளர்களை கண்டுபிடிக்கவும், அவர்களின் புரோஃபைலைப் பார்க்கவும் மற்றும் கிடைப்பின் அடிப்படையில் வேலைக்கு எடுக்கவும்.",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan ஆராய்ச்சி போட்டிக்காக வடிவமைக்கப்பட்டது",
+  },
+  te: { /* Telugu */
+    tagline: "నైపుణ్యాలను కనెక్ట్ చేయండి, అవకాశాలను సృష్టించండి",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "ఉద్యోగం పొందండి / Get Hired",
+    cta2: "ఇప్పుడు నియమించండి / Hire Now",
+    card1Title: "మజూరుల కోసం",
+    card1Sub: "పనిచేసే వారికి",
+    card1TextEn: "అప్‌లో రిజిస్టర్ చేసుకోండి, రోజువారీ అందుబాటును, ఆకాంక్షిత వ్యతిరేక వేతనం మరియు పని ప్రాంతాన్ని సెట్ చేయండి.",
+    card1TextLocal: "మీ ఫోన్‌కు నేరుగా ఉద్యోగ ఆఫర్లు అందుకుంటారు.",
+    card2Title: "నియమకులకు",
+    card2Sub: "ఉద్యోగం ఇచ్చేవారికి",
+    card2TextEn: "కుట్టిగుండైన నిపుణుల్ని కనుగొనండి, వారి ప్రొఫైల్ చూడండి మరియు అందుబాటును బట్టి నియమించండి.",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan రీసెర్చ్ పోటీలో కోసం రూపొందించబడింది",
+  },
+  ur: { /* Urdu */
+    tagline: "مہارتوں کو جوڑیں، مواقع پیدا کریں",
+    taglineHindi: "कौशल जोड़ें, अवसर बढ़ाएं",
+    cta1: "ملازمت حاصل کریں / Get Hired",
+    cta2: "ابھی بھرتی کریں / Hire Now",
+    card1Title: "مزدوروں کے لیے",
+    card1Sub: "محنت کشوں کے لیے",
+    card1TextEn: "ایپ میں رجسٹر کریں، روزانہ دستیابی، متوقع اجرت اور کام کا علاقہ سیٹ کریں۔",
+    card1TextLocal: "براہِ راست آپ کے فون پر نوکری کے آفرز حاصل کریں۔",
+    card2Title: "بھرتی کرنے والوں کے لیے",
+    card2Sub: "کام دینے والوں کے لیے",
+    card2TextEn: "نزدیکی ماہر مزدور تلاش کریں، ان کی پروفائل دیکھیں اور دستیابی و ہنر کی بنا پر بھرتی کریں۔",
+    card2TextLocal: "",
+    footerText: "© 2025 ShramSetu | Anveshan ریسرچ مقابلے کے لیے ڈیزائن",
+  }
+};
+
+/* DOM references */
+const nodes = {
+  tagline: document.getElementById('tagline'),
+  taglineHindi: document.getElementById('taglineHindi'),
+  cta1: document.getElementById('cta1'),
+  cta2: document.getElementById('cta2'),
+  card1Title: document.getElementById('card1Title'),
+  card1Sub: document.getElementById('card1Sub'),
+  card1TextEn: document.getElementById('card1TextEn'),
+  card1TextLocal: document.getElementById('card1TextLocal'),
+  card2Title: document.getElementById('card2Title'),
+  card2Sub: document.getElementById('card2Sub'),
+  card2TextEn: document.getElementById('card2TextEn'),
+  card2TextLocal: document.getElementById('card2TextLocal'),
+  footerText: document.getElementById('footerText'),
+  logoText: document.getElementById('logoText'),
+  logoSub: document.getElementById('logoSub')
+};
+
+function changeText(lang) {
+  // If translations for the language exist, use them; otherwise fallback to English
+  const t = translations[lang] || translations['en'];
+
+  nodes.tagline.textContent = t.tagline || translations.en.tagline;
+  nodes.taglineHindi.textContent = t.taglineHindi || translations.en.taglineHindi;
+  nodes.cta1.textContent = t.cta1 || translations.en.cta1;
+  nodes.cta2.textContent = t.cta2 || translations.en.cta2;
+  nodes.card1Title.textContent = t.card1Title || translations.en.card1Title;
+  nodes.card1Sub.textContent = t.card1Sub || translations.en.card1Sub;
+  nodes.card1TextEn.textContent = t.card1TextEn || translations.en.card1TextEn;
+  nodes.card1TextLocal.textContent = t.card1TextLocal || translations.en.card1TextLocal;
+  nodes.card2Title.textContent = t.card2Title || translations.en.card2Title;
+  nodes.card2Sub.textContent = t.card2Sub || translations.en.card2Sub;
+  nodes.card2TextEn.textContent = t.card2TextEn || translations.en.card2TextEn;
+  nodes.card2TextLocal.textContent = t.card2TextLocal || translations.en.card2TextLocal;
+  nodes.footerText.textContent = t.footerText || translations.en.footerText;
+
+  // Optionally adjust direction for languages needing RTL (Sindhi/Urdu) — basic handling:
+  if (lang === 'sd' || lang === 'ur' || lang === 'ks') {
+    document.documentElement.dir = 'rtl';
+  } else {
+    document.documentElement.dir = 'ltr';
+  }
+}
+
+/* language selector event */
+document.getElementById('lang').addEventListener('change', (e) => {
+  changeText(e.target.value);
+});
+
+/* Splash hide after animation ends */
+window.addEventListener('load', () => {
+  // if you want the splash shorter/longer, change the timeout (ms)
+  setTimeout(() => {
+    const splash = document.getElementById('splash');
+    splash.classList.add('hidden');
+  }, 2200); // 2200ms to match animation timing
+});
+
+/* Initialize default language (English) */
+changeText('en');
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
